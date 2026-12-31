@@ -60,6 +60,17 @@ Configure identity locally. Personal includes zk only beyond shared packages. Su
 
 No package hooks run. Keep distro packages, existing terminal defaults and clipboard providers. Install chezmoi via your distribution if needed. For a new desktop run `chezmoi init https://github.com/cyprusad/dotfiles.git`, choose the appropriate profile, inspect `chezmoi status`, then `chezmoi apply --less-interactive`. Existing machines should migrate first. For a server select shared settings and apply only desired targets, e.g. `chezmoi apply ~/.gitignore_global`. Linux excludes .zshrc. The Mac doctor expects the desktop toolset.
 
+## Optional local review
+
+With an approved Go toolchain, install or update [Nit](https://github.com/msuozzo/nit) from upstream:
+
+```sh
+mkdir -p "$HOME/.local/bin"
+GOBIN="$HOME/.local/bin" go install github.com/msuozzo/nit@latest
+```
+
+Ensure ~/.local/bin is on PATH. Restart Neovim and press `Space gn` for a floating review at the project root, or run `nit` in the repo. Press `?` for help and `q` to quit. Inline comments can edit files. No agent integration is configured.
+
 ## Maintenance
 
 From the source directory, run `bash scripts/test.sh` for isolated rendering tests. See [updates and recovery](docs/work-mac-setup.md#updates-and-recovery) for the package and config commands. To add a tool, verify its name with `brew info` or `brew info --cask`, add a direct dependency to the appropriate manifest, guard optional shell use and update doctor and tests. Keep project runtimes in project declarations. Review both profile renders. Edit templates directly or use `chezmoi edit`. Never bulk-import HOME, a work config, a lockfile with internal plugins or agent directories. Recreate a generic change on a personal checkout with synthetic examples and review individual files before staging.
