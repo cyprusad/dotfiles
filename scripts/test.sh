@@ -39,6 +39,14 @@ for profile in work personal legacy; do
     [[ $(git config --global --get user.email) == fixture@example.invalid ]]
     linux=$(cm --override-data '{"chezmoi":{"os":"linux"}}' managed)
     [[ $linux != *rex/init.lua* && $linux == *nvim/init.lua* ]]
+    [[ $linux != *.zshrc* ]]
+    if [[ $profile == personal ]]; then
+      [[ $linux == *hyprland.lua* ]]
+    else
+      [[ $linux != *hyprland.lua* ]]
+    fi
+    cm --override-data '{"chezmoi":{"os":"linux"}}' cat "$HOME/$lock" | jq -e 'has("aether.nvim") and (has("claude-code.nvim") | not)' >/dev/null
+    [[ ! -d .config/voxtype && ! -d .config/hypr ]]
     echo "PASS $profile"
   )
 done

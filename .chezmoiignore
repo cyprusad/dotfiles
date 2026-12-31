@@ -5,8 +5,21 @@ scripts
 {{ if ne (get . "profile") "personal" }}
 .config/zk
 .config/nvim/lua/plugins/parrot.lua
+{{ end }}
+{{ if or (eq .chezmoi.os "linux") (ne (get . "profile") "personal") }}
 .config/nvim/lua/plugins/leetcode.lua
 {{ end }}
 {{ if ne .chezmoi.os "darwin" }}
 .config/rex
+{{ end }}
+{{ if eq .chezmoi.os "linux" }}
+# Omarchy uses Bash.
+.zshrc
+{{ end }}
+{{ if or (ne .chezmoi.os "linux") (ne (get . "profile") "personal") }}
+.config/foot
+.config/hypr
+.config/wireplumber
+.config/voxtype
+.config/systemd
 {{ end }}

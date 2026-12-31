@@ -6,7 +6,7 @@
 
 ## Choose a profile before applying
 
-The OS controls Rex deployment (Mac only). Zsh and bootstrap select Homebrew by architecture. Local chezmoi data controls personal features independently of either. The source checkout is public and contains both profiles. Only rendered targets belong in HOME.
+Rex is Mac-only. Linux keeps Bash, its own plugin pins and xdg-open. Personal Linux also gets the Omarchy desktop, audio and dictation files. Zsh and bootstrap select Homebrew by architecture. Local chezmoi data controls personal features independently of either. The source checkout is public and contains both profiles. Only rendered targets belong in HOME.
 
 | Profile | Targets |
 | --- | --- |
@@ -58,7 +58,7 @@ Configure identity locally. Personal includes zk only beyond shared packages. Su
 
 ## Linux and Omarchy
 
-No package hooks run. Keep distro packages, existing terminal defaults and clipboard providers. Install chezmoi via your distribution if needed. For a new desktop run `chezmoi init https://github.com/cyprusad/dotfiles.git`, choose the appropriate profile, inspect `chezmoi status`, then `chezmoi apply --less-interactive`. Existing machines should migrate first. For a server select shared settings and apply only desired targets, e.g. `chezmoi apply ~/.zshrc`. Zsh runs without Oh My Zsh. The Mac doctor expects the desktop toolset.
+No package hooks run. Keep distro packages, existing terminal defaults and clipboard providers. Install chezmoi via your distribution if needed. For a new desktop run `chezmoi init https://github.com/cyprusad/dotfiles.git`, choose the appropriate profile, inspect `chezmoi status`, then `chezmoi apply --less-interactive`. Existing machines should migrate first. For a server select shared settings and apply only desired targets, e.g. `chezmoi apply ~/.gitignore_global`. Linux excludes .zshrc. The Mac doctor expects the desktop toolset.
 
 ## Maintenance
 

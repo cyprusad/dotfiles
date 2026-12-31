@@ -2,7 +2,7 @@
 
 ## Baseline and drift
 
-Apple Silicon arm64, macOS 26.6.2. Homebrew chezmoi 2.68.0 used ~/.local/share/chezmoi with a local state database and no config file. Clean main tracking origin/main, SSH origin for cyprusad/dotfiles, 39 tracked and 39 managed files. No previous OS exclusions or machine profiles. Git's filesystem monitor socket failed in the sandbox. Audit commands disabled it for their own processes only.
+Apple Silicon arm64, macOS 26.6.2. Homebrew chezmoi 2.68.0 used ~/.local/share/chezmoi with a local state database and no config file. Clean main tracking origin/main, SSH origin for cyprusad/dotfiles, 39 tracked and 39 managed files. The initial local checkout had no OS exclusions or machine profiles. Eight subsequent upstream commits fetched during publication included Linux exclusions, desktop files and editor changes. The merge retains Linux-specific pins and keeps machine-specific desktop and dictation files off Macs. Git's filesystem monitor socket failed in the sandbox. Audit commands disabled it for their own processes only.
 
 | Class | Evidence and decision |
 | --- | --- |
@@ -33,7 +33,7 @@ Codex is a standalone symlink into its package directory. OpenCode is a Brew for
 
 ## Public repository review
 
-A local pattern scan of working files and reachable blobs across 20 baseline commits found no confirmed embedded credentials. Older .gitconfig and dot_gitconfig include author identity. Historical .vim/.netrwhist, .vim/.VimballRecord, dot_zshrc and dot_config/nvim/private_tags contain path or identity metadata. Values omitted. Historical Minuet settings matched environment variable names and Parrot reads environment variables. No confirmed personal network endpoints. No history edits, account changes or revocations. This scan cannot rule out arbitrary secrets. Gitleaks was absent. Consider a redacted Gitleaks history scan before publishing. Removing files from HEAD leaves history accessible.
+A local pattern scan of working files and reachable blobs across 20 baseline commits found no confirmed embedded credentials. Older .gitconfig and dot_gitconfig include author identity. Historical .vim/.netrwhist, .vim/.VimballRecord, dot_zshrc and dot_config/nvim/private_tags contain path or identity metadata. Values omitted. Historical Minuet settings matched environment variable names and The upstream Parrot plugin also has a local key lookup fallback. It stays personal only. No confirmed personal network endpoints. No history edits, account changes or revocations. This scan cannot rule out arbitrary secrets. Gitleaks was absent. Consider a redacted Gitleaks history scan before publishing. Removing files from HEAD leaves history accessible.
 
 New scripts use no authentication, sudo, login-shell changes, automatic agent setup or deletion. Bootstrap trusts the reviewed source, Homebrew packages and the upstream Oh My Zsh default branch. Versions can change between installs. Application is a separate, confirmed step. Doctor avoids identity output and network authentication. A matching template cannot prove the absence of private state elsewhere.
 
