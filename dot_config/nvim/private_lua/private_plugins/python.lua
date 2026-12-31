@@ -168,8 +168,15 @@ return {
           -- Use the venv's debugpy if available, otherwise fall back to a working python
           -- venv-selector will override this automatically when dap_enabled = true
           local path = vim.fn.stdpath("data") .. "/venv-selector-debugpy-fallback/bin/python"
-            or vim.fn.exepath("python3")
-            or vim.fn.exepath("python")
+          if vim.fn.executable(path) == 0 then
+            path = vim.fn.exepath("python3")
+          end
+          if path == "" then
+            path = vim.fn.exepath("python")
+          end
+          if path == "" then
+            return
+          end
 
           require("dap-python").setup(path)
 

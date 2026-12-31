@@ -1,0 +1,17 @@
+brew "chezmoi"
+brew "git"
+brew "git-lfs"
+brew "gh"
+brew "lazygit"
+brew "neovim"
+brew "tree-sitter-cli"
+brew "ripgrep"
+brew "fd"
+brew "fzf"
+brew "bat"
+brew "direnv"
+brew "jq" unless File.executable?("/usr/bin/jq")
+
+# Respect manual and IT installations.
+cask "ghostty" unless File.directory?("/Applications/Ghostty.app") || File.directory?(File.expand_path("~/Applications/Ghostty.app"))
+cask "font-0xproto-nerd-font" unless File.exist?(File.expand_path("~/Library/Fonts/0xProtoNerdFontMono-Regular.ttf"))

@@ -1,0 +1,12 @@
+README.md
+docs
+packages
+scripts
+{{ if ne (get . "profile") "personal" }}
+.config/zk
+.config/nvim/lua/plugins/parrot.lua
+.config/nvim/lua/plugins/leetcode.lua
+{{ end }}
+{{ if ne .chezmoi.os "darwin" }}
+.config/rex
+{{ end }}

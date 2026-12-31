@@ -1,0 +1,72 @@
+# Also works in interactive shells that skip .zprofile.
+typeset -U path
+if [[ $OSTYPE == darwin* ]]; then
+  if [[ $CPUTYPE == arm64 || $CPUTYPE == aarch64 ]]; then
+    _brew=/opt/homebrew
+  else
+    _brew=/usr/local
+  fi
+  if [[ -x $_brew/bin/brew && ( ${HOMEBREW_PREFIX:-} != $_brew || ! -x ${commands[brew]:-/dev/null} ) ]]; then
+    eval "$("$_brew/bin/brew" shellenv zsh)"
+  fi
+  unset _brew
+fi
+path=("$HOME/bin" "$HOME/.local/bin" $path /usr/local/bin)
+{{ if eq (get . "profile") "personal" }}
+[[ -d ${HOMEBREW_PREFIX:-/opt/homebrew}/opt/ruby/bin ]] && path=("${HOMEBREW_PREFIX:-/opt/homebrew}/opt/ruby/bin" $path)
+path+=("$HOME/.config/zk/scripts")
+export GITHUB_USERNAME=cyprusad
+export ZK_NOTEBOOK_DIR="$HOME/Zettelkasten"
+alias zkh='zk --help' zkv='zk --version' zki='zk index' zkb='zk biblist' zkf='zk bnf'
+
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+[[ -s $NVM_DIR/nvm.sh ]] && source "$NVM_DIR/nvm.sh"
+[[ -s $NVM_DIR/bash_completion ]] && source "$NVM_DIR/bash_completion"
+if [[ -d $HOME/.bun ]]; then
+  export BUN_INSTALL="$HOME/.bun"
+  path=("$BUN_INSTALL/bin" $path)
+fi
+if [[ $OSTYPE == darwin* ]]; then
+  [[ -d /Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home ]] && export JAVA_HOME="${JAVA_HOME:-/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home}"
+  if [[ -d $HOME/Library/Android/sdk ]]; then
+    export ANDROID_HOME="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
+    path+=("$ANDROID_HOME/emulator" "$ANDROID_HOME/platform-tools")
+  fi
+fi
+{{ end }}
+export EDITOR=nvim
+export ZSH="${ZSH:-$HOME/.oh-my-zsh}"
+ZSH_THEME=robbyrussell
+plugins=(git)
+(( $+commands[direnv] )) && plugins+=(direnv)
+if [[ -r $ZSH/oh-my-zsh.sh ]]; then
+  zstyle ':omz:update' mode disabled
+  source "$ZSH/oh-my-zsh.sh"
+else
+  autoload -Uz compinit && compinit -i
+  (( $+commands[direnv] )) && eval "$(direnv hook zsh)"
+fi
+{{ if eq (get . "profile") "personal" }}
+[[ -r $HOME/.bun/_bun ]] && source "$HOME/.bun/_bun"
+{{ end }}
+if [[ -o zle && -t 0 ]] && (( $+commands[fzf] )); then
+  source <(fzf --zsh 2>/dev/null)
+fi
+if (( $+commands[ruby] )) && [[ -r $HOME/.local/try.rb ]]; then
+  # Load Try's own shell function only on first use.
+  function try {
+    local init
+    init=$(ruby "$HOME/.local/try.rb" init "$HOME/src/tries") || return
+    unfunction try
+    eval "$init"
+    (( $+functions[try] )) && try "$@"
+  }
+fi
+alias lg=lazygit
+if [[ -r $HOME/.zshrc.local ]]; then
+  source "$HOME/.zshrc.local"
+fi
+# Rex supplies the CLI matching this terminal's server.
+if [[ -n ${REX_BIN_DIR:-} && -x $REX_BIN_DIR/rex ]]; then
+  path=("$REX_BIN_DIR" $path)
+fi

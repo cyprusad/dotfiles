@@ -1,0 +1,5 @@
+.DS_Store
+dot_DS_Store
+dot_gitconfig.local*
+dot_zshrc.local*
+.env*

@@ -1,0 +1,7 @@
+rex.bind("ctrl+shift+enter", "pane.split", { direction = "auto" })
+rex.bind("ctrl+shift+\\", "pane.split", { direction = "right" })
+rex.bind("ctrl+shift+-", "pane.split", { direction = "down" })
+rex.bind("cmd+j", "pane.focus", { direction = "down" })
+rex.bind("cmd+l", "pane.focus", { direction = "right" })
+rex.bind("ctrl+shift+w", "pane.close")
+rex.bind("ctrl+shift+=", "pane.balance")

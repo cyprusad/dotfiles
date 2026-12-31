@@ -1,6 +1,5 @@
 [user]
-    name = Sai Warang
-    email = cyprusad@gmail.com
+    useConfigOnly = true
 
 [core]
     editor = nvim
@@ -105,3 +104,6 @@
     smudge = git-lfs smudge -- %f
     process = git-lfs filter-process
     required = true
+
+[include]
+    path = ~/.gitconfig.local
